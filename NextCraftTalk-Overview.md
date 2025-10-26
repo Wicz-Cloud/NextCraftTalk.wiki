@@ -10,6 +10,7 @@ NextCraftTalk is a Minecraft knowledge chatbot that integrates with Nextcloud Ta
 
 - **🤖 Direct x.ai Integration** - Uses x.ai's Grok model directly for all responses
 - **🚫 No Local Storage** - No vector database or scraped data required
+- **👶 Kid-Friendly** - Simple language and clear steps suitable for children
 - **☁️ Cloud AI** - Leverages x.ai's powerful language model
 - **💬 Nextcloud Talk Integration** - Responds naturally in chat conversations
 - **⚡ Fast Setup** - One-command deployment with Docker
