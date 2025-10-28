@@ -51,13 +51,10 @@ make deploy-external    # Deploy external AI mode
 make deploy-selfhosted  # Deploy self-hosted mode
 ```
 
-### Utility Commands
+### Pre-commit Commands
 ```bash
-make clean        # Clean temporary files and caches
-make clean-all    # Clean everything including virtual environments
-make env-check    # Check environment configuration
-make deps-update  # Update dependencies
-make help         # Show all available commands
+make pre-commit-install  # Install pre-commit hooks
+make pre-commit-run      # Run pre-commit on all files
 ```
 
 ## 🎯 Makefile vs deploy.sh
@@ -87,7 +84,7 @@ git clone https://github.com/Wicz-Cloud/NextCraftTalk.git
 cd NextCraftTalk
 cp .env.example .env
 
-# Install all dependencies
+# Install all dependencies (includes pre-commit setup)
 make install-all
 
 # Run tests to verify setup
@@ -150,6 +147,19 @@ make docker-build-external
 make docker-build-selfhosted
 ```
 
+### Scenario 6: Pre-commit Setup and Usage
+```bash
+# Pre-commit hooks are automatically installed with make install-all
+
+# Run pre-commit manually on all files (optional)
+make pre-commit-run
+
+# Or let pre-commit run automatically on git commits
+git add .
+git commit -m "Your commit message"
+# Pre-commit hooks will run automatically
+```
+
 ### Scenario 6: Maintenance & Cleanup
 ```bash
 # Update dependencies
@@ -183,6 +193,8 @@ make clean-all
 - `make clean` - Remove temporary files
 - `make deps-update` - Update packages
 - `make env-check` - Verify configuration
+- `make pre-commit-install` - Setup git hooks
+- `make pre-commit-run` - Manual pre-commit check
 
 ## 💡 Pro Tips
 
@@ -193,6 +205,7 @@ make clean-all
 5. **Production**: Always use `deploy.sh` or `make deploy-*` for production deployments
 6. **Clean regularly**: Run `make clean` to keep your workspace tidy
 7. **Line length**: `make check` ignores line length limits (E501) for readability
+8. **Pre-commit**: Automatically installed with `make install-all`, runs on every commit
 
 ## ⚠️ Current Status
 
